@@ -5,6 +5,8 @@ on:
     tags:
       - "v*.*.*"
 
+  workflow_dispatch:  # Allows manual triggering of the workflow
+
 jobs:
   publish-github:
     name: Publish on GitHub
@@ -95,19 +97,6 @@ jobs:
               > qrscan-${{ env.RELEASE_VERSION }}-${{ matrix.TARGET }}.tar.gz.sha512
           fi
 
-      - name: Install gpg secret key
-        if: matrix.OS == 'ubuntu-20.04' || matrix.OS == 'macos-11'
-        run: |
-          cat <(echo -e "${{ secrets.GPG_SECRET }}") | gpg --batch --import
-          gpg --list-secret-keys --keyid-format LONG
-
-      - name: Signing archive with GPG
-        if: matrix.OS == 'ubuntu-20.04' || matrix.OS == 'macos-11'
-        run: |
-          git archive -o qrscan-${{ env.RELEASE_VERSION }}.tar.gz --format tar.gz --prefix "qrscan-${{ env.RELEASE_VERSION }}/" "v${{ env.RELEASE_VERSION }}"
-          cat <(echo "${{ secrets.GPG_PASS }}") | gpg --pinentry-mode loopback --passphrase-fd 0 --detach-sign --armor "qrscan-${{ env.RELEASE_VERSION }}.tar.gz"
-          mv "qrscan-${{ env.RELEASE_VERSION }}.tar.gz.asc" "source.tar.gz.asc"
-
       - name: Upload the release
         uses: svenstaro/upload-release-action@v2
         with:
@@ -117,11 +106,3 @@ jobs:
           overwrite: true
           tag: ${{ github.ref }}
           release_name: "Release v${{ env.RELEASE_VERSION }}"
-
-      - name: Releasing GPG signature
-        uses: softprops/action-gh-release@v1
-        with:
-          files: |
-            source.tar.gz.asc
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
