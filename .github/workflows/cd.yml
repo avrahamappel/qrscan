@@ -15,32 +15,32 @@ jobs:
         build: [linux-gnu, linux-musl, win-gnu, win-msvc, win32-msvc, macos]
         include:
           - BUILD: linux-gnu
-            OS: ubuntu-20.04
+            OS: ubuntu-latest
             TOOLCHAIN: stable
             TARGET: x86_64-unknown-linux-gnu
 
           - BUILD: linux-musl
-            OS: ubuntu-20.04
+            OS: ubuntu-latest
             TOOLCHAIN: stable
             TARGET: x86_64-unknown-linux-musl
 
           - BUILD: win-gnu
-            OS: windows-2022
+            OS: windows-latest
             TOOLCHAIN: stable
             TARGET: x86_64-pc-windows-gnu
 
           - BUILD: win-msvc
-            OS: windows-2022
+            OS: windows-latest
             TOOLCHAIN: stable
             TARGET: x86_64-pc-windows-msvc
 
           - BUILD: win32-msvc
-            OS: windows-2022
+            OS: windows-latest
             TOOLCHAIN: stable
             TARGET: i686-pc-windows-msvc
 
           - BUILD: macos
-            OS: macos-11
+            OS: macos-latest
             TOOLCHAIN: stable
             TARGET: x86_64-apple-darwin
 
@@ -74,7 +74,7 @@ jobs:
         run: |
           mkdir -p release/
           cp {LICENSE,README.md} release/
-          if [ "${{ matrix.OS }}" = "windows-2022" ]; then
+          if [ "${{ matrix.OS }}" = "windows-latest" ]; then
             cp target/${{ matrix.TARGET }}/release/qrscan.exe release/
           else
             strip target/${{ matrix.TARGET }}/release/qrscan
@@ -85,7 +85,7 @@ jobs:
       - name: Create release artifacts
         shell: bash
         run: |
-          if [ "${{ matrix.OS }}" = "windows-2022" ]; then
+          if [ "${{ matrix.OS }}" = "windows-latest" ]; then
             7z a -tzip "qrscan-${{ env.RELEASE_VERSION }}-${{ matrix.TARGET }}.zip" \
               qrscan-${{ env.RELEASE_VERSION }}/
           else
