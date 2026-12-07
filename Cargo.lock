@@ -1621,7 +1621,7 @@ dependencies = [
 [[package]]
 name = "qrencode"
 version = "0.14.0"
-source = "git+https://github.com/avrahamappel/qrencode#d243595c5629133e9d703b16b2c746f6ae531682"
+source = "git+https://github.com/avrahamappel/qrencode#39a81e0db5c9cff1e4ee2606def3d1d3a64c6cd1"
 dependencies = [
  "checked_int_cast",
  "image",
