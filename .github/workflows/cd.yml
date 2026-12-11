@@ -91,8 +91,6 @@ jobs:
           else
             tar -czvf qrscan-${{ env.RELEASE_VERSION }}-${{ matrix.TARGET }}.tar.gz \
               qrscan-${{ env.RELEASE_VERSION }}/
-            shasum -a 512 qrscan-${{ env.RELEASE_VERSION }}-${{ matrix.TARGET }}.tar.gz \
-              > qrscan-${{ env.RELEASE_VERSION }}-${{ matrix.TARGET }}.tar.gz.sha512
           fi
 
       - name: Upload the release
