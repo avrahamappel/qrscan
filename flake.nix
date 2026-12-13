@@ -74,7 +74,7 @@
             packages = devRequirements;
             nativeBuildInputs =
               [ pkgs.rustPlatform.bindgenHook ] ++
-              lib.optional stdenv.isDarwin pkgs.zlib;
+              lib.optional stdenv.hostPlatform.isDarwin pkgs.zlib;
           };
         });
     };
