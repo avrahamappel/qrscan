@@ -1712,7 +1712,7 @@ dependencies = [
 
 [[package]]
 name = "qrscan"
-version = "1.0.1"
+version = "1.0.3"
 dependencies = [
  "anyhow",
  "assert_cmd",
